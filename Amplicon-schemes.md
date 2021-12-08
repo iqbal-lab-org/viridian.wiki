@@ -13,7 +13,7 @@ one of the scheme names.
 Viridian has built-in SARS-CoV-2 amplicon schemes. At the time of writing,
 these are:
 [[ARTIC version 3|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V3]],
-[[ARTIV version 4|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V4]],
+[[ARTIC version 4|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V4]],
 and [[Midnight-1200|https://zenodo.org/record/3897530]].
 
 You can find out the current built-in schemes by looking at the help
