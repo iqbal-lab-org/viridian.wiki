@@ -28,7 +28,7 @@ The examples below will run the default pipeline, using the built-in
 SARS-CoV-2 amplicon schemes ARTIC V3, ARTIC V4, and Midnight-1200.
 The pipeline automatically detects the scheme that best matches the
 input reads. To use your own amplicon scheme and/or force the choice
-of scheme, please read the [[amplicons schemes page|Amplicon schemes]].
+of scheme, please read the [[amplicon schemes page|Amplicon schemes]].
 
 
 To run on paired Illumina reads:
