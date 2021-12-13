@@ -130,7 +130,43 @@ that forced choice, regardless of the result in
 `chosen_amplicon_scheme`.
 
 # `read_sampling` 
+This section contains details of mapped reads, depths, and
+sampled reads from each amplicon in the chosen amplicon scheme.
 
+It looks like this:
+
+```
+"read_sampling": {
+    "nCoV-2019_1_pool1": {
+      "start": 31,
+      "end": 410,
+      "total_mapped_bases": 2627260,
+      "total_depth": 6913.84,
+      "sampled_bases": 380387,
+      "sampled_depth": 1001.02,
+      "pass": true
+    },
+    "nCoV-2019_2_pool2": {
+    ... details for this amplicon ...
+    },
+    ... remaining amplicons ...
+}
+```
+
+Each key is an amplicon name, and each value has the results for
+that amplicon. The start and end coordinates of the amplicon in
+the reference genome are in `start` and `end`. There are 1-based
+inclusive coordinates. `total_mapped_bases` is the total number
+of bases from the reads mapped to that amplicon (ie we exclude
+trimmed bases). `total_depth` is the mean depth of the amplicon
+from all of the reads. `sampled_bases` is the total length of the
+sampled reads, and `sampled_depth` is the mean depth of the
+sampled reads.
+
+After sampling, the pipeline checks if each amplicon has at least
+10X mean read depth (ie `sampled_depth` at least 10). The
+entry `pass` is set to `true` for amplicons that do have
+enough depth, and `false` otherwise.
 
 # `viridian`
 
