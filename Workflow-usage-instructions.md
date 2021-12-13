@@ -58,6 +58,7 @@ If you have **nanopore** reads:
 * `--reads` is **required**
 * the options `--reads1` and `--reads2` are not allowed.
 
+Reads files can be gzipped (or not), and in FASTA or FASTQ format.
 
 ## Amplicon schemes
 
