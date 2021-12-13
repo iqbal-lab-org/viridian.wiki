@@ -90,6 +90,8 @@ reads, so we have counts for forward reads `reads1` and reverse reads
 nanopore reads, the read count would be in `reads`, the
 `reads1`/`reads2` values would be zero, and `reads` = `total_reads`.
 The `mapped` entry is simply the total number of mapped reads.
+The `read_lengths` entry is a histogram of read length to number
+of reads (it includes all reads, whether mapped or not).
 
 The `match_any_amplicon` count is for _read pairs_ if the reads
 are paired, and for reads if the reads are unpaired. It is the 
