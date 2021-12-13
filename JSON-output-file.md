@@ -50,7 +50,12 @@ consensus, the pipeline will stop and this will be in the output:
 ```
 "result": ["Too many amplicons are too low depth. STOPPING"]
 ```
-
+The value of `finished_running` is set to `false` at the start, and
+`true` when the pipeline stops. A value of `true` does not mean that
+a final consensus sequence was made (see `result` to find that out),
+it just means that the pipeline stopped gracefully. A value of
+`false` means something unknown went wrong, in which case you should
+have errors in your terminal.
 
 
 # `read_and_primer_stats`
