@@ -169,6 +169,19 @@ entry `pass` is set to `true` for amplicons that do have
 enough depth, and `false` otherwise.
 
 # `viridian`
+This is a direct copy of the JSON file made when running Viridian,
+as described in the Viridian wiki
+[[JSON output file|https://github.com/iqbal-lab-org/viridian/wiki/JSON-output-file]] page.
+
+The entries likely to be of most interest can both be found in the
+`viridian` -> `run_summary` section:
+
+* `consensus` - this is the consensus sequence made by Viridian. It is the sequence
+  that is subsequently masked to make the final output of Viridian Workflow. If you
+  want the final masked sequence from Viridian Workflow, then do not get it here!
+* `successful_amplicons` and `total_amplicons` - these give the number of
+  successfully assembled amplicons, and the total amplicons in the scheme that
+  the workflow used.
 
 
 # `self_qc`
