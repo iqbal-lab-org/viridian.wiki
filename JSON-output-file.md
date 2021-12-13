@@ -123,7 +123,7 @@ Note that there is a top-level entry in the JSON called
 `amplicon_scheme_name`. This is the scheme that was actually
 used. It will usually be the same as `chosen_amplicon_scheme`.
 However, if the option to force the scheme was used
-(`--force_amp_scheme`) then `chosen_amplicon_scheme` will be
+(`--force_amp_scheme`) then `amplicon_scheme_name` will be
 that forced choice, regardless of the result in
 `chosen_amplicon_scheme`.
 
