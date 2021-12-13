@@ -12,7 +12,7 @@ The main entries in the file are:
 * `viridian` - details of the results of consensus calling using Viridian
 * `self_qc` - this is to be implemented.
 
-Please read on below for more details about the contents of each
+Please read on for more details about the contents of each
 of those entries.
 
 # `run_summary`
@@ -35,6 +35,7 @@ An example `run_summary` entry is:
     "hostname": "myhost",
     "result": "Success",
     "run_time": "0:03:46.060333"
+}
 ```
 This should be mostly self-explanatory.
 
@@ -84,7 +85,7 @@ an example for paired Illumina reads:
       "COVID-MIDNIGHT-1200": 382793
     },
     "chosen_amplicon_scheme": "COVID-ARTIC-V3"
-  }
+}
 ```
 The first few entries contain the number of reads: these are paired
 reads, so we have counts for forward reads `reads1` and reverse reads
@@ -121,7 +122,7 @@ scheme that was chosen. Currently the naive method of taking the
 scheme with the most counts from `amplicon_scheme_simple_counts`
 is used. This may change in the future.
 
-Note that there is a top-level entry in the JSON called
+Note that there is a top-level entry in the JSON file called
 `amplicon_scheme_name`. This is the scheme that was actually
 used. It will usually be the same as `chosen_amplicon_scheme`.
 However, if the option to force the scheme was used
