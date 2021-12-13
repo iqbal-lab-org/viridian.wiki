@@ -1,7 +1,3 @@
-# WARNING - UNDER CONSTRUCTION
-
-This documentation is under construction, and reflects changes that are not yet (but soon will be) on the main branch of the code. Please see the README for instructions that do match the code.
-
 # Installation
 
 Clone this repository and then from its root, build either a Singularity
