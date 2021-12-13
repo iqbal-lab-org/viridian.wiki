@@ -1,7 +1,7 @@
 This page describes how to run the whole pipeline
 `viridian_workflow run_one_sample`, and its options.
 
-# Synposis
+# Synopsis
 The options `--tech`, `--ref_fasta` and `--outdir`, are required.
 Additionally, if `--tech illumina`, then `--reads1`,`--reads2` are required;
 if `--tech ont`, then `--reads` is required.
