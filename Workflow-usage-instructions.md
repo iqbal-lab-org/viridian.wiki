@@ -1,0 +1,93 @@
+This page describes how to run the whole pipeline
+`viridian_workflow run_one_sample`, and its options.
+
+# Synposis
+The options `--tech`, `--ref_fasta` and `--outdir`, are required.
+Additionally, if `--tech illumina`, then `--reads1`,`--reads2` are required;
+if `--tech ont`, then `--reads` is required.
+
+To run on Illumina paired reads:
+```
+viridian_workflow run_one_sample \
+  --tech illumina
+  --ref_fasta data/MN908947.fasta \
+  --reads1 reads_1.fastq.gz \
+  --reads2 reads_2.fastq.gz \
+  --outdir OUT
+```
+
+To run on unpaired nanopore reads:
+```
+viridian_workflow run_one_sample \
+  --tech ont
+  --ref_fasta data/MN908947.fasta \
+  --reads reads.fastq.gz \
+  --outdir OUT
+```
+
+The FASTA file in those commands can be found in the
+`viridian_workflow/amplicon_scheme_data/`
+directory of this repository.
+
+# Input/output options
+
+## Reference genome
+
+Specify a FASTA file of the reference genome using the 
+option `--ref_fasta ref.fasta`. This option is **required**.
+
+## Reads and sequencing technology options
+
+The `--tech` option is **required**, and (at the time of writing) must be
+either `illumina` or `ont` for Illumina or nanopore reads respectively.
+
+If you have **Illumina** reads:
+* use `--tech illumina`
+* they are assumed to be paired, with the standard format of forward reads
+  in one file and the corresponding reverse reads in a second file.
+* specify these files with `--reads1 forward.fastq` and
+`--reads2 reverse.fastq` (replacing `forward.fastq`/`reverse.fastq`
+  with your actual filenames)
+* the options `reads1` and `reads2` are **required**
+* the option `--reads` is not allowed.
+
+If you have **nanopore** reads:
+* use `--tech ont`
+* the reads must be in one file, specified with `--reads ont.fastq`
+  (replace `ont.fastq` with your actual filename)
+* `--reads` is **required**
+* the options `--reads1` and `--reads2` are not allowed.
+
+
+## Amplicon schemes
+
+By default, Viridian Workflow will choose the built-in amplicon schemes
+that is best matched by the input reads. To change this, or use
+other amplicon schemes, please see the
+[[amplicon schemes page|Amplicon schemes]] for details.
+
+
+## Other input/output options
+
+* `--outdir OUT` - this is **required**. Provide the name of output directory,
+  which will be created. It must not exist already, unless the `--force` option
+  is used to overwrite.
+* `--force` - overwrite the output directory if it already exists. Use with caution!
+* `--sample_name my_name` - use this to specify the name of sample to put in the header
+  of the final FASTA file, in the VCF file of variants, and all BAM files.
+  The default is "sample".
+* `--keep_bam` - keep a sorted indexed BAM file of reads mapped to the
+  reference genome (it is deleted by default).
+* `--debug` - get more verbose log messages to `stderr`, and keep
+  temporary files on disk instead of deleting them.
+
+
+# Other parameters
+
+* `--target_sample_depth INT` - an integer specifying the target read
+  depth for each amplicon when sampling reads. The pipeline aims for the
+  given value. For amplicons with depth less than the target coverage,
+  all reads are kept, instead of sampling. The default is 1000.
+  For example, an amplicon with 2000X coverage will have half of its
+  reads randomly sampled, whereas all reads will be kept from an amplicon
+  with 50X coverage.
