@@ -51,7 +51,79 @@ consensus, the pipeline will stop and this will be in the output:
 
 
 # `read_and_primer_stats`
+This section contains information on mapping all the original input reads to
+the reference genome, and attempting to allocate them to amplicon(s). Here is
+an example for paired Illumina reads:
 
+```
+"read_and_primer_stats": {
+    "unpaired_reads": 0,
+    "reads1": 489949,
+    "reads2": 489949,
+    "total_reads": 979898,
+    "mapped": 971562,
+    "match_any_amplicon": 486271,
+    "read_lengths": {
+      "149": 1023,
+      "150": 692551,
+      ... etc. key=length, value=number of reads ...
+    },
+    "amplicon_scheme_set_matches": {
+      "COVID-ARTIC-V3;COVID-ARTIC-V4;COVID-MIDNIGHT-1200": 83644,
+      "COVID-ARTIC-V3;COVID-MIDNIGHT-1200": 298897,
+      "COVID-ARTIC-V3": 84823,
+      "COVID-ARTIC-V3;COVID-ARTIC-V4": 18654,
+      "COVID-MIDNIGHT-1200": 252,
+      "COVID-ARTIC-V4": 1
+    },
+    "amplicon_scheme_simple_counts": {
+      "COVID-ARTIC-V3": 486018,
+      "COVID-ARTIC-V4": 102299,
+      "COVID-MIDNIGHT-1200": 382793
+    },
+    "chosen_amplicon_scheme": "COVID-ARTIC-V3"
+  }
+```
+The first few entries contain the number of reads: these are paired
+reads, so we have counts for forward reads `reads1` and reverse reads
+`reads2`, and `total_reads` = forward plus reverse reads. For unpaired
+nanopore reads, the read count would be in `reads`, the
+`reads1`/`reads2` values would be zero, and `reads` = `total_reads`.
+The `mapped` entry is simply the total number of mapped reads.
+
+The `match_any_amplicon` count is for _read pairs_ if the reads
+are paired, and for reads if the reads are unpaired. It is the 
+number of (unpaired) reads, or number of fragments/read pairs,
+that match to any amplicon from any of the amplicon schemes under
+consideration. For read pairs, the entire fragment (ie start of left read
+and end of right read) is considered, and therefore the
+count is for read pairs, not individual reads.
+
+Since amplicon positions can overlap between amplicon schemes, a read (pair)
+can be allocated to zero, one, or more than one amplicon. The entry
+`amplicon_scheme_set_matches` shows the number of reads matching
+different combinations of schemes. For example, a read could match
+amplicon 1 from ARTIC V3 and amplicon 1 from Midnight-1200, and in this
+case the counter for `"COVID-ARTIC-V3;COVID-MIDNIGHT-1200"` would be
+incremented.
+
+The entry `amplicon_scheme_simple_counts` shows the number of reads
+allocated to each amplicon, ignoring combinations. For example, a
+read matching both `COVID-ARTIC-V3` and `COVID-MIDNIGHT-1200` would
+result in the counters for both those schemes being incremented.
+
+Finally, the entry `chosen_amplicon_scheme` shows the amplicon
+scheme that was chosen. Currently the naive method of taking the
+scheme with the most counts from `amplicon_scheme_simple_counts`
+is used. This may change in the future.
+
+Note that there is a top-level entry in the JSON called
+`amplicon_scheme_name`. This is the scheme that was actually
+used. It will usually be the same as `chosen_amplicon_scheme`.
+However, if the option to force the scheme was used
+(`--force_amp_scheme`) then `chosen_amplicon_scheme` will be
+that forced choice, regardless of the result in
+`chosen_amplicon_scheme`.
 
 # `read_sampling` 
 
