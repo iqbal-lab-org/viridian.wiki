@@ -67,6 +67,7 @@ The default files in the output directory are:
 * `variants.vcf`: a VCF file of the identified variants between the consensus
   sequence and the reference genome.
 * `log.json`: contains logging information for the viridian workflow run.
+  This is described in detail in the [[JSON output file page|JSON-output-file]].
 
 If the option `--keep_bam` is used, then a sorted BAM file of the reads mapped
 to the reference will also be present, called
