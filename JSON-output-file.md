@@ -6,6 +6,8 @@ The main entries in the file are:
 * `run_summary` - has high-level details on the run
 * `read_and_primer_stats` - high-level read counts (and reads mapped etc), and
   amplicon scheme identification details
+* `amplicon_scheme_name` - the name of the amplicon scheme that was used
+ (more details are at the end of the section on `read_and_primer_stats`)
 * `read_sampling` - read depths and related information for each amplicon
 * `viridian` - details of the results of consensus calling using Viridian
 * `self_qc` - this is to be implemented.
