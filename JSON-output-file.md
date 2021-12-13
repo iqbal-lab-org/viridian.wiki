@@ -27,7 +27,7 @@ An example `run_summary` entry is:
       "debug": false,
       ... etc listing all the command line options ...
     },
-    "cwd": "/hps/nobackup/iqbal/mhunt/Covid_test_data_20210813.VWF.20211213.d1932ec1ea/Thielen",
+    "cwd": "/working/dir/when/pipeline/was/started",
     "version": "0.1.1",
     "finished_running": true,
     "start_time": "2021-12-13T10:51:03",
