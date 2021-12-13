@@ -61,7 +61,7 @@ If you have **nanopore** reads:
 
 ## Amplicon schemes
 
-By default, Viridian Workflow will choose the built-in amplicon schemes
+By default, Viridian Workflow will choose the built-in amplicon scheme
 that is best matched by the input reads. To change this, or use
 other amplicon schemes, please see the
 [[amplicon schemes page|Amplicon schemes]] for details.
