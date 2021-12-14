@@ -84,11 +84,30 @@ other amplicon schemes, please see the
 
 
 # Other parameters
+Other parameters are listed below, with their default values.
 
-* `--target_sample_depth INT` - an integer specifying the target read
+* `--target_sample_depth 1000` - an integer specifying the target read
   depth for each amplicon when sampling reads. The pipeline aims for the
   given value. For amplicons with depth less than the target coverage,
   all reads are kept, instead of sampling. The default is 1000.
   For example, an amplicon with 2000X coverage will have half of its
   reads randomly sampled, whereas all reads will be kept from an amplicon
   with 50X coverage.
+
+* `--min_sample_depth 10` - this is the minimum required mean depth of an
+  amplicon. An amplicon with depth lower than this is failed up front and no
+  attempt is made to make a consensus sequence from it. The idea is that
+  obviously bad amplicons are identified as early as possible in the pipeline,
+  hence a relatively low default value of 10.
+
+* `--max_percent_amps_fail 50.0` - this sets the maximum percentage of amplicons
+  that are allowed to fail without stopping the pipeline prematurely. This
+  can happen at two different stages. The first is during read sampling, where
+  an amplicon can be failed for too low read depth (see `--min_sample_depth`).
+  The second is after running Viridian to consensus call each amplicon. Viridian
+  can fail amplicons for various reasons (most likely due to not enough or low
+  quality reads). At either of these two points, if more than then required
+  percentage of amplicons fail, the pipeline is stopped.
+
+* `--max_cons_n_percent 50.0` - if the consensus sequence from Viridian has
+  more than the given percentage of Ns, then the pipeline is stopped.
