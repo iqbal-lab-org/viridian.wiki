@@ -188,6 +188,9 @@ The entries likely to be of most interest can both be found in the
 * `successful_amplicons` and `total_amplicons` - these give the number of
   successfully assembled amplicons, and the total amplicons in the scheme that
   the workflow used.
+* `amplicon_success` - this is a dictionary where the amplicon names are the keys,
+  and values are `true` or `false`, showing if a consensus sequence was generated
+  or not.
 
 
 # `self_qc`
