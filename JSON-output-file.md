@@ -212,7 +212,7 @@ Many sites will have already been masked during the amplicon detection step. The
 
 Bases that are masked with `N`s can fail more than one quality test:
 
-* `low_frs`: The number of consensus bases that fail the FRS threshold (default is 0.7)
+* `low_frs`: The number of consensus bases that fail the FRS (Fraction of Read Support) threshold (default is 0.7). These positions show evidence of mixture/heterogeneity.
 * `insufficient_depth`: The number of consensus bases where the remapped reads do not have enough depth (default < 10)
 
 There are also per-position records that explain why a consensus base has been masked:
