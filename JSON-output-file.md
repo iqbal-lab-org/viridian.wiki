@@ -210,6 +210,11 @@ Viridian workflow remaps all reads to the consensus sequence to mask low quality
 Many sites will have already been masked during the amplicon detection step. These positions are counted in the `already_masked` field. The 
 `total_masked` field is the number of `N`s that have been inserted into the consensus by all stages of the viridian workflow. `consensus_length` is the length of the viridian consensus including masked positions.
 
+Bases that are masked with `N`s can fail more than one quality test:
+
+* `low_frs`: The number of consensus bases that fail the FRS threshold (default is 0.7)
+* `insufficient_depth`: The number of consensus bases where the remapped reads do not have enough depth (default < 100)
+
 There are also per-position records that explain why a consensus base has been masked:
 
 ```
