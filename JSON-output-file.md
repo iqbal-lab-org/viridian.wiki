@@ -194,4 +194,31 @@ The entries likely to be of most interest can both be found in the
 
 
 # `self_qc`
-To be completed
+
+Viridian workflow remaps all reads to the consensus sequence to mask low quality consensus base calls with `N`s. A summary of this step is in the `self_qc` block:
+
+```
+"self_qc": {
+     "masking_summary": {
+       "consensus_length": 29499,
+       "low_frs": 66,
+       "total_masked": 652,
+       "already_masked": 586
+     },
+```
+
+Many sites will have already been masked during the amplicon detection step. These positions are counted in the `already_masked` field. The 
+`total_masked` field is the number of `N`s that have been inserted into the consensus by all stages of the viridian workflow. `consensus_length` is the length of the viridian consensus including masked positions.
+
+There are also per-position records that explain why a consensus base has been masked:
+
+```
+     "5617": [
+       "Insufficient support of consensus base; 88 / 144 < 0.7. 144 including primer regions."
+     ],
+     "13040": [
+       "Insufficient depth to evaluate consensus; 58 < 100. 58 including primer regions."
+     ],
+```
+
+For each of these positions there is a list of criteria which have failed. These positions are consensus sequence coordinates.
