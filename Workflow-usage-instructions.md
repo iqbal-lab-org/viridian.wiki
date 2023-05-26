@@ -2,15 +2,15 @@ This page describes how to run the whole pipeline
 `viridian_workflow run_one_sample`, and its options.
 
 # Synopsis
-The options `--tech`, `--ref_fasta` and `--outdir`, are required.
-Additionally, if `--tech illumina`, then `--reads1`,`--reads2` are required;
-if `--tech ont`, then `--reads` is required.
+The options `--tech` and `--outdir`, are required.
+The allowed values of `--tech` are `illumina`, `iontorrent`, `ont`.
+Nanopore reads must be unpaired.
+Illumina and iontorrent reads can be paired or unpaired.
 
 To run on Illumina paired reads:
 ```
 viridian_workflow run_one_sample \
   --tech illumina
-  --ref_fasta data/MN908947.fasta \
   --reads1 reads_1.fastq.gz \
   --reads2 reads_2.fastq.gz \
   --outdir OUT
@@ -20,36 +20,29 @@ To run on unpaired nanopore reads:
 ```
 viridian_workflow run_one_sample \
   --tech ont
-  --ref_fasta data/MN908947.fasta \
   --reads reads.fastq.gz \
   --outdir OUT
 ```
 
-The FASTA file in those commands can be found in the
-`viridian_workflow/amplicon_scheme_data/`
-directory of this repository.
 
 # Input/output options
 
-## Reference genome
-
-Specify a FASTA file of the reference genome using the 
-option `--ref_fasta ref.fasta`. This option is **required**.
 
 ## Reads and sequencing technology options
 
 The `--tech` option is **required**, and (at the time of writing) must be
-either `illumina` or `ont` for Illumina or nanopore reads respectively.
+one of  `illumina`, `iontorrent` or `ont` for Illumina, iontorrent or
+nanopore reads respectively.
 
-If you have **Illumina** reads:
-* use `--tech illumina`
-* they are assumed to be paired, with the standard format of forward reads
+If you have **Illumina** or **iontorrent** reads:
+* use `--tech illumina` or `--tech iontorrent`
+* they can be paired or unapaired. If paired, then 
+  they must be in the standard format of forward reads
   in one file and the corresponding reverse reads in a second file.
-* specify these files with `--reads1 forward.fastq` and
+* specify paired files with `--reads1 forward.fastq` and
 `--reads2 reverse.fastq` (replacing `forward.fastq`/`reverse.fastq`
   with your actual filenames)
-* the options `reads1` and `reads2` are **required**
-* the option `--reads` is not allowed.
+* specify a single file of unpaired reads with `--reads reads.fastq`
 
 If you have **nanopore** reads:
 * use `--tech ont`
@@ -82,32 +75,3 @@ other amplicon schemes, please see the
 * `--debug` - get more verbose log messages to `stderr`, and keep
   temporary files on disk instead of deleting them.
 
-
-# Other parameters
-Other parameters are listed below, with their default values.
-
-* `--target_sample_depth 1000` - an integer specifying the target read
-  depth for each amplicon when sampling reads. The pipeline aims for the
-  given value. For amplicons with depth less than the target coverage,
-  all reads are kept, instead of sampling. The default is 1000.
-  For example, an amplicon with 2000X coverage will have half of its
-  reads randomly sampled, whereas all reads will be kept from an amplicon
-  with 50X coverage.
-
-* `--min_sample_depth 10` - this is the minimum required mean depth of an
-  amplicon. An amplicon with depth lower than this is failed up front and no
-  attempt is made to make a consensus sequence from it. The idea is that
-  obviously bad amplicons are identified as early as possible in the pipeline,
-  hence a relatively low default value of 10.
-
-* `--max_percent_amps_fail 50.0` - this sets the maximum percentage of amplicons
-  that are allowed to fail without stopping the pipeline prematurely. This
-  can happen at two different stages. The first is during read sampling, where
-  an amplicon can be failed for too low read depth (see `--min_sample_depth`).
-  The second is after running Viridian to consensus call each amplicon. Viridian
-  can fail amplicons for various reasons (most likely due to not enough or low
-  quality reads). At either of these two points, if more than then required
-  percentage of amplicons fail, the pipeline is stopped.
-
-* `--max_cons_n_percent 50.0` - if the consensus sequence from Viridian has
-  more than the given percentage of Ns, then the pipeline is stopped.
