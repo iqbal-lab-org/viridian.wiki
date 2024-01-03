@@ -21,7 +21,47 @@ of those entries.
 
 # run_summary
 
-TBC
+This section is a dictionary with a basic summary of the run.
+Here is an example (some key/value pairs are omitted for brevity):
+
+```
+"last_stage_completed": "Finished",
+"command": "viridian run_one_sample ... full command line used",
+"options:" {
+  "debug": false,
+  "outdir": "OUT",
+  "force": false,
+  ... all the other command line options ...
+},
+"cwd": "/foo/bar/",
+"version": "1.1.0",
+"finished_running": true,
+"start_time": "2023-09-08T13:37:59+00:00",
+"end_time": "2023-09-08T13:39:28+00:00",
+"hostname": "thehoff",
+"result": "Success",
+"errors": [],
+"temp_processing_dir": "/tmp/viridian.rxs2ttki",
+"total_amplicons": 98,
+"successful_amplicons": 98,
+"consensus_length": 29836,
+"consensus_N_count": 96,
+"consensus_N_percent": 0.32,
+"consensus_ACGT_count": 29740,
+"consensus_ACGT_percent": 99.68,
+"consensus_het_count": 0,
+"consensus_het_percent": 0.0,
+"run_time": "0:01:29.384867"
+```
+
+The most important thing to check is:
+```
+"result": "Success"
+```
+meaning that the run finished successfully.
+If instead is says "Fail", then something went wrong and
+the details will be in the `stages_completed` section.
+The other entries should be self-explanatory.
 
 # stages_completed
 
