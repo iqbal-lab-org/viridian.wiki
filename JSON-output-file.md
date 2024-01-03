@@ -22,16 +22,16 @@ of those entries.
 # run_summary
 
 This section is a dictionary with a basic summary of the run.
-Here is an example (some key/value pairs are omitted for brevity):
+Here is an example (most of the key/value pairs in the
+options dictionary are omitted for brevity):
 
-```
+```json
 "last_stage_completed": "Finished",
 "command": "viridian run_one_sample ... full command line used",
-"options:" {
+"options": {
   "debug": false,
   "outdir": "OUT",
   "force": false,
-  ... all the other command line options ...
 },
 "cwd": "/foo/bar/",
 "version": "1.1.0",
@@ -55,7 +55,7 @@ Here is an example (some key/value pairs are omitted for brevity):
 ```
 
 The most important thing to check is:
-```
+```json
 "result": "Success"
 ```
 meaning that the run finished successfully.
@@ -72,7 +72,7 @@ the last stage that was run.
 
 A successful run looks like this:
 
-```
+```json
 "stages_completed": [
   "1/10 Start pipeline (0.0s)",
   "2/10 Process amplicon scheme files (0.1s)",
@@ -97,7 +97,36 @@ However, the final entry for a successful run is always
 
 # reads
 
-TBC
+The "reads" section is a dictionary of summary
+statistics of the reads. Here is an example for
+paired Illumina reads:
+
+```json
+"reads": {
+  "unpaired_reads": 0,
+  "reads1": 337637,
+  "reads2": 337637,
+  "total_reads": 675274,
+  "mapped": 667394,
+  "match_any_amplicon": 328507,
+  "read_lengths": {
+  "250": 20,
+  "251": 675254
+  }
+}
+```
+
+The meaning of these should be clear, except for `match_any_amplicon`.
+For unpaired reads, this is simply the number of reads that matched
+to any amplicon in the chosen amplicon scheme (_not_ all schemes
+under consideration). For paired reads it is the number of read
+pairs that matched, since both reads within a pair must be considered
+together when matching to an amplicon - their order and orientation
+is important.
+
+The "read_lengths" dictionary is a count of the number of reads
+of each given read length. In that example, there were 20 reads
+of length 250, and the remaining 675254 reads all had length 251.
 
 # read_depth
 
