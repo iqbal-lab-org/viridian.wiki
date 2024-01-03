@@ -27,7 +27,7 @@ nucleotides. `I`/`i` and `D`/`d` show the insertion and deletion
 clean counts
 (but not their lengths - these are in the detailed entries of the
 `self_qc` entry of the [[log JSON file|JSON-output-file]]).
-The "bad" read depths are give in columns of the same name, but
+The "bad" read depths are given in columns of the same name, but
 with `_X` appended, for example `A_X`/`a_X` for bad read depth
 of `A` on the forward and reverse strands.
 
