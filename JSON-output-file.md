@@ -130,7 +130,46 @@ of length 250, and the remaining 675254 reads all had length 251.
 
 # read_depth
 
-TBC
+This has a summary of the read depth and genome coverage.
+Here is an example:
+
+```json
+"read_depth": {
+  "depth_at_least": {
+    "1": 29865,
+    "2": 29862,
+    "5": 29862,
+    "10": 29836,
+    "15": 29836,
+    "20": 29794,
+    "50": 29600,
+    "100": 29600
+  },
+  "percent_at_least_x_depth": {
+    "1": 99.87,
+    "2": 99.86,
+    "5": 99.86,
+    "10": 99.78,
+    "15": 99.78,
+    "20": 99.64,
+    "50": 98.99,
+    "100": 98.99
+  },
+  "mean_depth": 5470.33,
+  "mode_depth": 7393,
+  "median_depth": 5051
+}
+```
+
+These are all based on read mapping to the genome without using
+any information on amplicons schemes.
+The mean, mode and median depths are calculated with respect to
+the entire genome (amplicon schemes do not cover the whole
+genome). In that example, 99.64% of the genome (29794bp)
+had at least 20X read depth. This is the value used during QC
+(the options `--coverage_min_x` and `--coverage_min_pc`),
+where by default Viridian requires at least 50 percent of
+the genome with at least 20X read depth
 
 # amplicon_scheme_name
 
