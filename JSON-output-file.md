@@ -284,7 +284,10 @@ for the amplicon.
 
 # self_qc
 
-TBC
+This is really intended for debugging. It contains the full
+pileup information at each masked position of the consensus sequence.
+Most of this information is also in the QC TSV file
+`qc.tsv.gz`.
 
 # sequences
 
