@@ -92,8 +92,9 @@ The default files in the output directory are:
   detail in the [[QC TSV file page|QC-TSV-output-file]].
 * `scheme_id.depth_across_genome.pdf`: a plot of the read depth across
   the genome, with amplicons coloured in the background.
+  See the [[Plots page|Plots]] for an example.
 * `scheme_id.score_plot.pdf`: a plot of the scoring for amplicon scheme
-  identification.
+  identification. See the [[Plots page|Plots]] for an example.
 
 Other output file options:
 * `--keep_bam` is used, then a sorted BAM file of the reads mapped
