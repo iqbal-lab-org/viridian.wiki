@@ -286,7 +286,7 @@ for the amplicon.
 
 This is really intended for debugging. It contains the full
 pileup information at each masked position of the consensus sequence.
-Most of this information is also in the QC TSV file
+Most of this information is also in the [[QC TSV file|QC-TSV-output-file]]
 `qc.tsv.gz`.
 
 # sequences
