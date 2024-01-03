@@ -55,7 +55,7 @@ Viridian needs one of the following input sequencing data:
 To run on paired Illumina reads:
 ```
 viridian run_one_sample \
-  --tech illumina
+  --tech illumina \
   --reads1 reads_1.fastq.gz \
   --reads2 reads_2.fastq.gz \
   --outdir OUT
@@ -63,7 +63,7 @@ viridian run_one_sample \
 To run on unpaired nanopore reads:
 ```
 viridian run_one_sample \
-  --tech ont
+  --tech ont \
   --reads reads.fastq.gz \
   --outdir OUT
 ```
