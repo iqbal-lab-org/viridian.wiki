@@ -65,7 +65,35 @@ The other entries should be self-explanatory.
 
 # stages_completed
 
-TBC
+This is a list of the stages that were completed.
+Each time a stage finishes the json file is written,
+so that if Viridian crashes or is killed, you can see
+the last stage that was run.
+
+A successful run looks like this:
+
+```
+"stages_completed": [
+  "1/10 Start pipeline (0.0s)",
+  "2/10 Process amplicon scheme files (0.1s)",
+  "3/10 Map reads to reference (36.8s)",
+  "4/10 Detect amplicon scheme (2.7s)",
+  "5/10 Sample reads (23.3s)",
+  "6/10 Initial consensus sequence (6.1s)",
+  "7/10 Initial VCF and MSA of consensus/reference (0.4s)",
+  "8/10 QC using reads vs consensus sequence (17.9s)",
+  "9/10 Final QC checks (0.1s)",
+  "10/10 Tidy up final files and log (1.0s)",
+  "Finished"
+]
+```
+
+The entries can vary depending on the command line options.
+For example, if a BAM file of mapped reads was provided, then
+the "Map reads to reference" stage would not be present.
+However, the final entry for a successful run is always
+"Finished".
+
 
 # reads
 
