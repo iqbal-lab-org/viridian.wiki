@@ -173,7 +173,12 @@ the genome with at least 20X read depth
 
 # amplicon_scheme_name
 
-TBC
+This is simply a key/value pair with the chosen
+amplicon scheme, for example:
+
+```json
+"amplicon_scheme_name": "COVID-ARTIC-V3"
+```
 
 # scheme_choice
 
