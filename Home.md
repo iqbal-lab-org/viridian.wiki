@@ -82,7 +82,7 @@ required, as explained in detail below.
 
 The default files in the output directory are:
 
-* `consensus.fa.gz`: a gzipped FASTA file of the consensus sequence.
+* `consensus.fa.gz`: a gzipped FASTA file of the final masked consensus sequence.
 * `variants.vcf`: a VCF file of the identified variants between the consensus
   sequence and the reference genome.
 * `log.json.gz`: a gzipped JSON file of logging information for the viridian workflow run.
