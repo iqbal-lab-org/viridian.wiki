@@ -222,6 +222,65 @@ and the run halted.
 
 # amplicons
 
+This section contains details of the amplicon scheme that
+was chosen. It is a list of dictionaries, where each
+dictionary contains the information for one amplicon.
+
+This is an example amplicon dictionary:
+
+```json
+{
+  "name": "amplicon_42",
+  "primers": {
+    "left": [
+      {"start": 1242, "end": 1263, "read_count": 940},
+    ],
+    "right": [
+      {"start": 1623, "end": 1650, "read_count": 955}
+    ]
+  },
+  "excluded_primers": {
+    "left": [
+      {"start": 1200, "end": 1224, "read_count": 0}
+    ],
+    "right": []
+  },
+  "start": 1242,
+  "end": 1650,
+  "dropped": false,
+  "reads": {
+    "total_reads": 1040,
+    "total_reads_fwd_strand": 1020,
+    "total_reads_rev_strand": 1020,
+    "qc_reads": 2044,
+    "qc_bases": 409041,
+    "qc_depth": 1000.1,
+    "assemble_bases": 40920
+  }
+}
+```
+
+The `primers` dictionary shows the primers that were
+in the amplicon scheme, and supported by reads.
+The `excluded_primers` dictionary has the primers that
+were excluded because of lack of evidence from the
+reads. The "start" position is the minimum of the left
+primer start positions, and the "end" position is the
+maximum of the right primer end positions.
+
+The `dropped` entry is `false` if a consensus sequence
+was successfully produced, otherwise it is `true`.
+
+In the `reads` dictionary, the `total_*` values
+are for all reads matching to the amplicon.
+The `qc_*` are the numbers used after randomly
+sampling to (by default) 1000X depth.
+The `assemble_bases` is the total length of
+the reads used to make the consensus sequence
+for the amplicon.
+
+
+
 
 # self_qc
 
