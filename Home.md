@@ -87,6 +87,9 @@ The default files in the output directory are:
   sequence and the reference genome.
 * `log.json.gz`: a gzipped JSON file of logging information for the viridian workflow run.
   This is described in detail in the [[JSON output file page|JSON-output-file]].
+* `qc.tsv.gz`: a gzipped tab-delimited file containing per-base
+  QC information about the consensus sequence. This is described in
+  detail in the [[QC TSV file page|QC-TSV-output-file]].
 * `scheme_id.depth_across_genome.pdf`: a plot of the read depth across
   the genome, with amplicons coloured in the background.
 * `scheme_id.score_plot.pdf`: a plot of the scoring for amplicon scheme
