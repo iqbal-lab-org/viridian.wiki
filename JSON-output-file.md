@@ -291,4 +291,41 @@ Most of this information is also in the QC TSV file
 
 # sequences
 
-TBC
+This section contains two versions of the consensus sequence:
+
+* `masked_consensus` - this is probably the sequence you want. It is
+  the consensus after masking using reads mapped back to the
+  initial consensus sequence. It is the same sequence as that
+  written to the file `consensus.fa.gz`.
+* `unmasked_consensus` - the initial consensus sequence before
+  masking.
+
+It also contains various multiple sequence alignment (MSA) sequences:
+
+* `msa_ref`/`msa_unmasked_consensus`/`masked_consensus_msa` - these
+  all have the same length, and are an MSA of the reference genome,
+  unmasked consensus, and masked consensus sequences. Any of these
+  sequences can contain gaps (`-` characters).
+* `masked_consensus_msa_indel_as_N`/`masked_consensus_msa_indel_as_N` -
+  these have the same length as the original reference genome, and
+  may be useful for building trees.
+  They are an MSA of the masked consensus and the reference, but
+  gaps in the reference are not allowed (those columns of the MSA
+  are deleted). Gaps in the consensus are replaced either with
+  `N`s (`masked_consensus_msa_indel_as_N`) or with the consensus
+  sequence (`masked_consensus_msa_indel_as_N`).
+
+The actual JSON entry looks like this, but in this example the
+sequences have been truncated from their full ~30kbp for readability:
+
+```json
+"sequences": {
+  "unmasked_consensus": "ACCAACCAACTTTCGATCTCTTGTAGATCTGTTCTCTAAACGAACTTTAAAATCTGTGTGGCTGTCACTCGGC",
+  "msa_unmasked_consensus": "------------------------------ACCAACCAACTTTCGATCTCTTGTAGATCTGTTCTCTAA",
+  "msa_ref": "ATTAAAGGTTTATACCTTCCCAGGTAACAAACCAACCAACTTTCGATCTCTTGTAGATCTGTTCTCTAAACGAACTTTAAAATC",
+  "masked_consensus": "NNNNNNNNNNNNNNNNNNNNNNNNAGATCTGTTCTCTAAACGAACTTTAAAATCTGTGTGGCTGTCACTCGGCTG",
+  "masked_consensus_msa": "------------------------------NNNNNNNNNNNNNNNNNNNNNNNNAGATCTGTTCTCTAAAC",
+  "masked_consensus_msa_indel_as_N": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNAGATCT",
+  "masked_consensus_msa_indel_as_ref": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNAGAT"
+}
+```
