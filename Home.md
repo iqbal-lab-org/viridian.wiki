@@ -168,7 +168,9 @@ By default they are deleted at the end of the Viridian run.
 The reads can be decontaminated using `readItAndKeep` using
 the flag `--decontam COVID`, which uses the SARS-CoV-2 reference
 genome with the polyA tail removed. This option is
-incompatible with `--reads_bam`.
+incompatible with `--reads_bam`. The reads are decontaminated up front,
+before the usual start of the pipeline that maps reads to the
+reference genome.
 
 ## Amplicon scheme options
 
