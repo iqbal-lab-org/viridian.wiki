@@ -182,7 +182,43 @@ amplicon scheme, for example:
 
 # scheme_choice
 
-TBC
+This section has details of the amplicon scheme scores, and
+which scheme was chosen as best matching the reads.
+Example:
+
+```json
+"scheme_choice": {
+  "scores": {
+    "COVID-ARTIC-V3": 4902,
+    "COVID-ARTIC-V4.1": 808,
+    "COVID-ARTIC-V5.0-5.3.2_400": 293,
+    "COVID-ARTIC-V5.0-5.2.0_1200": 184,
+    "COVID-MIDNIGHT-1200": 320,
+    "COVID-AMPLISEQ-V1": -193,
+    "COVID-VARSKIP-V1a-2b": 59
+  },
+  "best_schemes": [
+    "COVID-ARTIC-V3"
+  ],
+  "best_score": 4902,
+  "best_scheme": "COVID-ARTIC-V3",
+  "score_ratio": 0.16
+}
+```
+
+In that example, the best scheme was `COVID-ARTIC-V3`, with
+a score of 4902. The second-best scheme was
+`COVID-ARTIC-V4.1` with a score of 808. The ratio
+of these (`score_ratio`) was 808/4902 = 0.16.
+
+By default, the best score needs to be at least 250, and the
+ratio no more than 0.5 (options `--min_scheme_score` and
+`--max_scheme_ratio`).
+
+The `best_schemes` entry is a list to allow for the extremely
+unlikely (and never seen!) case that two schemes score
+equally well. If this happened, then the score ratio would be 1
+and the run halted.
 
 # amplicons
 
