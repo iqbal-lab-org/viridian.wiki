@@ -35,7 +35,7 @@ sequencing run ERR9362095:
 
 
 This is a very clean nanopore run, except for
-one missing amplicon and around position 22.5kb.
+one missing amplicon around position 22.5kb.
 The dashed line marks the minimum depth
 required (default 20X), and the line plot is coloured red when
 it falls below the minimum depth.
