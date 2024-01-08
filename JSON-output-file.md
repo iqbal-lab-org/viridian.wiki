@@ -110,8 +110,8 @@ paired Illumina reads:
   "mapped": 667394,
   "match_any_amplicon": 328507,
   "read_lengths": {
-  "250": 20,
-  "251": 675254
+    "250": 20,
+    "251": 675254
   }
 }
 ```
