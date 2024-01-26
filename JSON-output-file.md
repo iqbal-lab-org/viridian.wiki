@@ -306,14 +306,14 @@ It also contains various multiple sequence alignment (MSA) sequences:
   all have the same length, and are an MSA of the reference genome,
   unmasked consensus, and masked consensus sequences. Any of these
   sequences can contain gaps (`-` characters).
-* `masked_consensus_msa_indel_as_N`/`masked_consensus_msa_indel_as_N` -
+* `masked_consensus_msa_indel_as_ref`/`masked_consensus_msa_indel_as_N` -
   these have the same length as the original reference genome, and
   may be useful for building trees.
   They are an MSA of the masked consensus and the reference, but
   gaps in the reference are not allowed (those columns of the MSA
   are deleted). Gaps in the consensus are replaced either with
-  `N`s (`masked_consensus_msa_indel_as_N`) or with the consensus
-  sequence (`masked_consensus_msa_indel_as_N`).
+  `N`s (`masked_consensus_msa_indel_as_N`) or with the reference
+  sequence (`masked_consensus_msa_indel_as_ref`).
 
 The actual JSON entry looks like this, but in this example the
 sequences have been truncated from their full ~30kbp for readability:
