@@ -3,7 +3,7 @@
 The recommended method is to use a pre-built Docker or Singularity container.
 
 Both the Docker and Singularity container have the main script
-`viridian_workflow` installed.
+`viridian` installed.
 
 
 ### Docker
