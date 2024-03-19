@@ -137,12 +137,12 @@ must be unpaired. Illumuna and Ion Torrent reads can be
 paired or unpaired.
 
 Alternatively you can provide a run accession, of the form
-ERR12345678, using the option `--ena_run ERR12345678`.
+ERR12345678, using the option `--run_accession ERR12345678`.
 The reads will be downloaded and assembled,
 as long as they are from a supported sequencing technology.
 If you use this option, then the `--reads*` and `--tech` options
 are not required. There is also the option
-`--keep_ena_reads`, which will keep reads downloaded from the ENA.
+`--keep_downloaded_reads`, which will keep reads downloaded from the ENA.
 By default they are deleted at the end of the Viridian run.
 
 ## Basic options
