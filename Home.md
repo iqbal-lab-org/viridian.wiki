@@ -48,6 +48,8 @@ input reads. To use your own amplicon scheme and/or force the choice
 of scheme, please read the [[amplicon schemes page|Amplicon schemes]].
 
 
+## Using reads files as input
+
 Viridian needs one of the following input sequencing data:
 * Illumina reads, can be paired or unpaired
 * Oxford Nanopore reads
@@ -78,6 +80,32 @@ The option `--outdir` is required - Viridian will make a new
 output directory with the give value. In the above examples, this
 is called `OUT`. Some combination of reads options is
 required, as explained in detail below.
+
+To run on paired or unpaired Ion Torrent reads, use either of the
+above commands, but with the option `--tech iontorrent`.
+
+
+## Download reads and then run Viridian
+
+Instead of providing your own reads files, Viridian can
+download reads from the ENA and then run Viridian on them.
+In this mode, the
+only required options are `--run_accession` and
+`--outdir`. The sequencing tech and unpaired/paired
+is determined from the metadata in the ENA.
+
+Download reads with INSDC run accession SRR12345678 and run:
+```
+viridian run_one_sample --run_accession SRR12345678 --outdir OUT
+```
+
+
+Alternatively, download and run on a batch of sequencing runs,
+using a file `runs.txt` of INSDC run accessions:
+```
+viridian dl_and_run --acc_file runs.txt --outdir OUT
+```
+
 
 
 # Output files
