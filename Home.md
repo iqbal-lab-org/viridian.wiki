@@ -28,7 +28,7 @@ include a Singularity image to download.
 Each release has a singularity image file called
 `viridian_workflow_vX.Y.Z.img`, where `X.Y.Z` is the release version,
 which is built for x86 architecture. From release 1.2.0, there is also
-an ARM container, called `viridian_workflow.20240319.a1625fc.arm.img`.
+an ARM container, called `viridian_workflow_vX.Y.Z.arm.img`.
 
 
 To build a singularity container, clone this repository and then from its root run:
