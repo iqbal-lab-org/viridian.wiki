@@ -34,7 +34,17 @@ when running the workflow: `--built_in_amp_schemes COVID-ARTIC-V3,COVID-ARTIC-V4
 
 # Custom schemes
 
-## Defining one amplicon scheme
+
+## File formats
+
+Viridian needs the primer scheme in one of two file formats:
+1. Its own custom TAB-delimited file, described below
+2. The "PrimalScheme" BED format, see for example this [[SARS-CoV-2/400/v5.3.2 BED file|https://github.com/quick-lab/primerschemes/blob/main/primerschemes/artic-sars-cov-2/400/v5.3.2/primer.bed]].
+
+If the filename ends with `.bed` then Viridian assumes it is in the second format.
+Otherwise it assumes it is in the first format.
+
+## Viridian amplicon scheme TSV format
 
 An amplicon scheme needs to be defined in a TAB-delimited file. That file has one
 primer per line, and must include the following column headings
