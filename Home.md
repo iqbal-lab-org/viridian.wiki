@@ -1,10 +1,29 @@
 # Installation
 
-The recommended method is to use a pre-built Docker or Singularity container.
+## Hardware requirements
 
-Both the Docker and Singularity container have the main script
+Viridian does not have any special hardware requirements.
+It typically uses less than 2GB RAM, so a machine with 4GB will
+suffice. AMD and ARM architecture are supported, and it has
+been tested on Linux AMD machines, Mac with M-series chips, and
+a Raspberry Pi 4B.
+
+## OS requirements
+
+Viridian is supported on:
+* Linux. Tested on Ubuntu 22.04 (also the Viridian Singularity/Docker containers use Ubuntu 20.04).
+* macOS via Docker. Tested using Docker 4.34.3 on macOS 15.1.
+
+
+## Installation
+
+The recommended method for Linux is to use a pre-built Docker or Singularity container. For macOS, it is recommended to build a Docker container (pre-built docker is for AMD64 and fails on Apple silicon).
+
+Both the Docker and Singularity containers have the main script
 `viridian` installed.
 
+Alternatively, if you have Singularity installed then pre-built Singularity images
+are available for AMD and ARM architecture.
 
 ### Docker
 Get a Docker image of the latest release:
@@ -24,7 +43,7 @@ docker build --network=host .
 ```
 (without `--network=host` you will likely get `pip install` timing out and
 the build failing).
-
+The build will take around 20 minutes.
 
 ### Singularity
 [Releases](https://github.com/iqbal-lab-org/viridian/releases)
@@ -40,7 +59,29 @@ To build a singularity container, clone this repository and then from its root r
 ```
 singularity build viridian.img Singularity.def
 ```
+It will take around 20 minutes.
 
+### From source
+
+Compiling from source is for Linux only, and is for expert users. It is not recommended, since Viridian has a large number of dependencies. However, if you do want to install everything then look at the script `.ci/install_dependencies.sh`. Running it as root like this:
+```
+install_dependencies.sh OUT
+```
+will install Viridian plus all its dependencies. It is the same script used to install the dependencies in the Docker and Singularity builds, which use Ubuntu 20.04. The "non-apt-get" dependencies are installed in the directory `OUT`, which is created if it does not exist. You then need to add the full paths to `OUT` and `OUT/enaBrowserTools/python3/` to your `$PATH`. Finally, test and install Viridian by running this from a clone of the Viridian repository:
+```
+python3 -m pip install pytest
+python3 -m pip install -r requirements.txt
+pytest
+python3 -m pip install .
+```
+
+# Test run
+
+If you want to quickly test if the installation is successful, this command will download the FASTQ reads files for SARS-CoV-2 sequencing run ERR8959214 and assemble it:
+```
+viridian run_one_sample --run_accession ERR8959214 --outdir test
+```
+The FASTQ files are quite small (about 30MB total) and the whole run should take less than 1 minute. It makes a new directory called `test` containing the results. The output files are described below. The important thing here is that the log file `log.json.gz` should have the entry `"result": "Success"` (around line 40-50), indicating that the run was successful.
 
 
 # Basic Usage
