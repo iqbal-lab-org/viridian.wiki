@@ -1,3 +1,11 @@
+# Viridian
+
+Ultra-careful amplicon-aware viral assembly for tiled amplicon schemes.
+
+Preprint: https://doi.org/10.1101/2024.04.29.591666
+
+Citation information, including all the tools Viridian uses, can be found [[here|Citing-viridian]].
+
 # Installation
 
 ## Hardware requirements
