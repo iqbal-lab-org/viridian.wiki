@@ -25,19 +25,27 @@ Viridian is supported on:
 
 ## Installation
 
-The recommended method for Linux is to use a pre-built Docker or Singularity container. For macOS, it is recommended to build a Docker container (pre-built docker is for AMD64 and fails on Apple silicon).
+The recommended method for Linux is to use a pre-built Docker or Singularity container.
+Containers are available for x86 and ARM/Apple silicon architecture.
 
 Both the Docker and Singularity containers have the main script
 `viridian` installed.
 
-Alternatively, if you have Singularity installed then pre-built Singularity images
-are available for AMD and ARM architecture.
 
 ### Docker
-Get a Docker image of the latest release:
+The latest Docker release defaults to the latest x86 architecture container.
+Get it with:
 ```
 docker pull ghcr.io/iqbal-lab-org/viridian:latest
 ```
+To get an ARM/Apple silicon Docker container, you need
+to specify the version number. For example:
+```
+docker pull ghcr.io/iqbal-lab-org/viridian:v1.5.0.arm
+```
+
+
+
 All Docker images from v1.2.1 onwards are listed in the
 [packages page](https://github.com/iqbal-lab-org/viridian/pkgs/container/viridian).
 Older images can be found on the 
@@ -58,7 +66,7 @@ The build will take around 20 minutes.
 include a Singularity image to download.
 Each release from v1.2.1 onwards has a singularity image file called
 `viridian_vX.Y.Z.img`, where `X.Y.Z` is the release version. Newer releases
-also have an image for ARM architecture called `viridian_vX.Y.Z.arm.img`.
+also have an image for ARM Apple/silicon architecture called `viridian_vX.Y.Z.arm.img`.
 Older images (from when viridian was called "viridian_workflow") are
 called `viridian_workflow_vX.Y.Z.img`.
 
