@@ -102,12 +102,23 @@ The FASTQ files are quite small (about 30MB total) and the whole run should take
 
 # Basic Usage
 
+Viridian was developed to be a general assembler of amplicon sequencing data.
+It has built-in support for SARS-CoV-2 and mpox, but in principle could
+be used on any other species.
 The examples below will run the default pipeline, using the built-in
-SARS-CoV-2 amplicon schemes (at the time of writing)
-ampliseq, ARTIC V3-5, and Midnight-1200.
+SARS-CoV-2 amplicon schemes.
 The pipeline automatically detects the scheme that best matches the
-input reads. To use your own amplicon scheme and/or force the choice
+input reads. 
+
+For mpox, use the option `--species mpox`. At the time of writing,
+Viridian has the Yale/Chen mpox amplicon scheme version 4
+(see https://doi.org/10.1371/journal.pbio.3002151) built in.
+
+To use your own amplicon scheme and/or force the choice
 of scheme, please read the [[amplicon schemes page|Amplicon schemes]].
+If you use a species other than SARS-CoV-2 or mpox, then you
+need to provide the reference genome FASTA file with the option
+`--ref_fasta`, which must match the amplicon schemes.
 
 
 ## Using reads files as input
