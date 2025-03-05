@@ -10,23 +10,26 @@ one of the scheme names.
 
 # Built-in schemes
 
-Viridian has built-in SARS-CoV-2 amplicon schemes. At the time of writing (Viridian release version 1.4.0),
-these are: Ampliseq v1,
-[[ARTIC 3|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V3]],
-[[ARTIC 4.1|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V4.1]],
-[[ARTIC 5.0-5.3.2_400|https://github.com/quick-lab/SARS-CoV-2/tree/main/400/v5.2.0_400]],
-[[ARTIC 5.0-5.2.0_1200|https://github.com/quick-lab/SARS-CoV-2/tree/main/1200/v5.2.0_1200]],
-[[Midnight 1200|https://zenodo.org/record/3897530]],
-[[VarSkip 1a-2b|https://github.com/nebiolabs/VarSkip/tree/main/schemes/NEB_VarSkip]],
+SARS-CoV-2, with reference genome MN908947:
+* Ampliseq v1,
+* [[ARTIC 3|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V3]],
+* [[ARTIC 4.1|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V4.1]],
+* [[ARTIC 5.0-5.3.2_400|https://github.com/quick-lab/SARS-CoV-2/tree/main/400/v5.2.0_400]],
+* [[ARTIC 5.0-5.2.0_1200|https://github.com/quick-lab/SARS-CoV-2/tree/main/1200/v5.2.0_1200]],
+* [[Midnight 1200|https://zenodo.org/record/3897530]],
+* [[VarSkip 1a-2b|https://github.com/nebiolabs/VarSkip/tree/main/schemes/NEB_VarSkip]]
+
+mpox, with reference genome MT903345:
+* [[Yale/Chen version 4|https://dx.doi.org/10.17504/protocols.io.5qpvob1nbl4o/v4]] (see also https://doi.org/10.1371/journal.pbio.3002151)
 
 You can find out the current built-in schemes by looking at the help
 message from `viridian_workflow run_one_sample --help`. You should see
 this amongst the output:
 ```
---built_in_amp_schemes scheme1,scheme2,...
-    Comma-separated list of built in amplicon schemes to use [COVID-AMPLISEQ-V1,COVID-ARTIC-V3,COVID-ARTIC-V4.1,COVID-ARTIC-V5.0-5.2.0_1200,COVID-ARTIC-V5.0-5.3.2_400,COVID-MIDNIGHT-1200,COVID-VARSKIP-V1a-2b]
+  --built_in_amp_schemes scheme1,scheme2,...
+                        Comma-separated list of built in amplicon schemes to use [sars-cov-2:COVID-ARTIC-V3,COVID-ARTIC-V4.1,COVID-ARTIC-V5.0-5.3.2_400,COVID-ARTIC-V5.0-5.2.0_1200,COVID-MIDNIGHT-1200,COVID-AMPLISEQ-V1,COVID-VARSKIP-V1a-2b; mpox:Yale-Chen-V4]
 ```
-By default, all built-in schemes are used, and are listed as the default option
+By default, all built-in schemes are used for the chosen species, and are listed as the default option
 in square brackets.
 
 You can restrict to using just some (or even none - see how later) of the built-in schemes.
@@ -36,8 +39,12 @@ when running the workflow: `--built_in_amp_schemes COVID-ARTIC-V3,COVID-ARTIC-V4
 
 # Custom schemes
 
+To use a custom scheme, you need to provide a matching
+reference genome FASTA file with the option `--ref_fasta`,
+together with one or more amplicon scheme.
 
-## File formats
+
+## Amplicon file formats
 
 Viridian needs the primer scheme in one of two file formats:
 1. Its own custom TAB-delimited file, described below
