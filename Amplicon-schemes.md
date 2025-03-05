@@ -10,6 +10,12 @@ one of the scheme names.
 
 # Built-in schemes
 
+Viridian includes schemes for SARS-CoV-2 and mpox.
+To use them, use the option `--species sars-cov-2` (optional, since
+this is the default) or `--species mpox`.
+
+
+
 SARS-CoV-2, with reference genome MN908947:
 * Ampliseq v1,
 * [[ARTIC 3|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V3]],
