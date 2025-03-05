@@ -17,7 +17,7 @@ this is the default) or `--species mpox`.
 
 
 SARS-CoV-2, with reference genome MN908947:
-* Ampliseq v1,
+* Ampliseq v1. This was generated from the file `SARS-CoV-2.dna_manifest.20200408.txt` (from [[SARS-CoV-2.dna_manifest.20200408.txt.zip|https://emea.illumina.com/content/dam/illumina-marketing/documents/products/manifest_files/SARS-CoV-2.dna_manifest.20200408.txt.zip]]). Primers targeting human genes were removed. Also, we removed four primers targeting two redundantly tiling amplicons named Orf1ab and N, since Viridian does not support redundantly tiling amplicons. This should not adversely affect results.
 * [[ARTIC 3|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V3]],
 * [[ARTIC 4.1|https://github.com/artic-network/artic-ncov2019/tree/master/primer_schemes/nCoV-2019/V4.1]],
 * [[ARTIC 5.0-5.3.2_400|https://github.com/quick-lab/SARS-CoV-2/tree/main/400/v5.2.0_400]],
